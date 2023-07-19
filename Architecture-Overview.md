@@ -29,4 +29,6 @@ flowchart TD
     hdqmtest-->oms
     hdqmprod-->eos["EOS"]
     hdqmtest-->eos    
+    hdqmprod-->dqmgui["DQM GUI"]
+    hdqmtest-->dqmgui  
 ```
