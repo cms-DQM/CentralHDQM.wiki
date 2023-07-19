@@ -1,6 +1,7 @@
 This is a `python3` (TODO: is it?) project that fetches information from the following sources:
 
-- A DQM EOS directory (`/eos/cms/store/group/comm_dqm/DQMGUI_data`),
+- A DQM EOS directory (`/eos/cms/store/group/comm_dqm/DQMGUI_data`)
+- ("old") DQM GUI
 - OMS API
 - Run Registry API
 
