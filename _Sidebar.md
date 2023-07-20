@@ -8,3 +8,9 @@
 
 ## Technical Implementation
 - [Overview](./Technical-Overview)
+
+## Developing
+- [On LXPLUS](./Developing-On-LXPLUS)
+
+## Deploying
+- [Instructions](./Instructions-On-Deploying)
