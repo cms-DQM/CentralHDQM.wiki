@@ -1,9 +1,9 @@
 This is a `python3` (TODO: is it?) project that fetches information from the following sources:
 
-- A DQM EOS directory (`/eos/cms/store/group/comm_dqm/DQMGUI_data`)
-- ("old") DQM GUI
-- OMS API
-- Run Registry API
+- A DQM EOS directory (`/eos/cms/store/group/comm_dqm/DQMGUI_data`) (TODO: What kind of data is fetched from there?)
+- ("old") DQM GUI (TODO: What kind of data is fetched from there?)
+- OMS API (For Run information) 
+- Run Registry API (For Run Information)
 
 It then creates plots to show the historic evolution of specific Monitoring Elements (TODO: verify). 
 
