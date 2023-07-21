@@ -22,7 +22,9 @@ Setup nginx inside `vocms0231`:
 
 0. `sudo su cmsdqm && cd /data`
 1. Update the app using `update.sh`.
-2. `sudo systemctl restart hdqm2.service`
+2. Copy the `.service` files in `/etc/systemd/system/`
+3. `sudo systemctl daemon-reload`
+4. `sudo systemctl restart hdqm2.service`
 
 ### PaaS proxy
 
