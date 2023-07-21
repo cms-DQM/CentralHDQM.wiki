@@ -22,7 +22,7 @@ flowchart TD
     proxytest-->|port 81|nginx
     
     nginx-->|port 5000|hdqmprod
-    nginx-->|port ????|hdqmtest 
+    nginx-->|port 5001|hdqmtest 
    
     hdqmprod-->dbod[DBoD]
     hdqmtest-->dbod
