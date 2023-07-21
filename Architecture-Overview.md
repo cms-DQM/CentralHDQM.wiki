@@ -10,8 +10,8 @@ flowchart TD
     end 
     subgraph vocms0231
         nginx
-        hdqmtest["HDQM test"]
-        hdqmprod["HDQM production"]
+        hdqmtest["HDQM test API"]
+        hdqmprod["HDQM production API"]
     end
 
 
