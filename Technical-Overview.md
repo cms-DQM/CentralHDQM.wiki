@@ -20,6 +20,27 @@ The backend consists of:
 - Extracts MEs from files and updates Trends
 - If run is not known: updates Run, OMS and RR data.
 
+## `oms_extractor.py`
+
+Fetches OMS run attributes. Requires the following env variables:
+- `CLIENT_ID`
+- `CLIENT_SECRET`
+to access OMS.
+
+Those can be acquired by registering the application to the [Application Portal](https://application-portal.web.cern.ch/), but the client has to be authorized to access OMS. 
+
+You can find the existing registration in the Application Portal under the identifier `hdqm-api-client` (you should have been granted access through the [`cms-dqm-coreteam`](https://groups-portal.web.cern.ch/group/08d779a9-d479-c5a1-a295-1dde3fae15ec/details) DQM e-group).
+
+If you need to re-create a registration, follow [this](https://gitlab.cern.ch/cmsoms/oms-api-client/-/wikis/uploads/01fe5b10560e76849ce636cf53e59e20/OMS_CERN_OpenID_API__2022_.pdf) procedure to whitelist the client to the OMS API. 
+
+## `rr_extractor.py`
+
+Fetches run information from Run Registry (class and whether the run is significant or not).
+Requires the following env variables:
+- `CLIENT_ID`
+- `CLIENT_SECRET`
+to access Run Registry. Reuses the client id and secret used for accessing OMS.
+
 
 # Complete picture
 
