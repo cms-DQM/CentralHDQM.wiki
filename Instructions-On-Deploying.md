@@ -2,7 +2,11 @@
 
 An OpenStack virtual machine (`vocms0231.cern.ch`) is used to deploy HQDM. Both the [Production](#production) and [Test](#test) instances are deployed in the same machine. 
 
-An nginx instance takes care of load balancing and exposing the production and test apps to ports `80` and `81`, correspondingly. 
+An nginx instance takes care of load balancing and exposing the production and test apps to ports `80` and `81`, correspondingly. Two routes are configured:
+
+1. `/` : Serves the static site files in the `frontend` directory.
+2. `/api`: Forwards requests to the `gunicorn` server which serves the `Flask` app (`api.py`).
+
 
 The complete architecture of the deployment can be seen in [Architecture Overview](./Architecture-Overview).
 
