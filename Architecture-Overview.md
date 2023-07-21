@@ -32,7 +32,9 @@ flowchart TD
     hdqmprod-->oms[OMS API]
     hdqmtest-->oms
     hdqmprod-->eos["EOS"]
-    hdqmtest-->eos    
-    hdqmprod-->dqmgui["DQM GUI"]
-    hdqmtest-->dqmgui  
+    hdqmtest-->eos
+
+    %% Not sure if DQMGUI is even used    
+    %% hdqmprod-->dqmgui["DQM GUI"]
+    %% hdqmtest-->dqmgui  
 ```
