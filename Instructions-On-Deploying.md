@@ -10,7 +10,7 @@ The complete architecture of the deployment can be seen in [Architecture Overvie
 
 Setup nginx inside `vocms0231`:
 1. Copy `backend/nginx/nginx.conf` to `/etc/nginx/`.
-2. Copy all files under `backend/nginx/conf.d/` to /etc/nginx/conf.d/`.
+2. Copy all files under `backend/nginx/conf.d/` to `/etc/nginx/conf.d/`.
 
 ## Production
 
