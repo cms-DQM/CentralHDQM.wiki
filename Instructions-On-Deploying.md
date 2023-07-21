@@ -24,7 +24,7 @@ Setup nginx inside `vocms0231`:
 2. Right click --> Add to Project --> Helm Charts
 3. Select the `Cern Auth Proxy` and `Install Helm Chart`.
 4. Leave `Upstream configuration` as is.
-5. Edit `Routing Configuration` --> `Public Application Hostname` and enter the URL to serve the app to.
+5. Edit `Routing Configuration` --> `Public Application Hostname` and enter the URL to serve the app to (e.g. `cms-hdqm.web.cern.ch`).
 6. Under `Authentication options` --> `Extra Arguments` enter: `--upstream=http://vocms0231:80`
 
 ### `vocms0231`
