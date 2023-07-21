@@ -1,6 +1,6 @@
 This is a `python3` (TODO: is it?) project that fetches information from the following sources:
 
-- A DQM EOS directory (`/eos/cms/store/group/comm_dqm/DQMGUI_data`) (TODO: What kind of data is fetched from there?)
+- A DQM EOS directory (`/eos/cms/store/group/comm_dqm/DQMGUI_data`) to get root files to extract data from.
 - ("old") [DQM GUI](https://cmsweb.cern.ch/dqm/online/) (TODO: What kind of data is fetched from there?)
 - [OMS API](https://cmsoms.cern.ch) (For Run information) 
 - [Run Registry API](https://cmsrunregistry.web.cern.ch) (For Run Information)
@@ -13,3 +13,4 @@ It's also using a database offered by the [DBoD](https://dbod.web.cern.ch/) serv
 
 User authentication is handled via an SSO proxy which is deployed on [OpenShift](https://paas.cern.ch).
 
+Access to CVMFS is required to setup CMSSW so that [`PyROOT`](https://root.cern/manual/python/) is available. (TODO: Is this really the reason why CVMFS is needed?)
