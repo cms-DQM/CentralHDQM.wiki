@@ -9,17 +9,21 @@ flowchart TD
         proxytest[SSO proxy]
     end 
     subgraph vocms0231
+        nginx
         hdqmtest["HDQM test"]
         hdqmprod["HDQM production"]
     end
 
 
     user-->|https://cms-hdqm.web.cern.ch|proxyprod
-    proxyprod-->hdqmprod
+    proxyprod-->|port 80|nginx
 
     user-->|https://cms-hdqm-test.web.cern.ch|proxytest
-    proxytest-->hdqmtest
-
+    proxytest-->|port 81|nginx
+    
+    nginx-->|port 5000|hdqmprod
+    nginx-->|port ????|hdqmtest 
+   
     hdqmprod-->dbod[DBoD]
     hdqmtest-->dbod
 
