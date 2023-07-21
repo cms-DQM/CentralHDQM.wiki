@@ -23,8 +23,10 @@ The backend consists of:
 ## `oms_extractor.py`
 
 Fetches OMS run attributes. Requires the following env variables:
+
 - `CLIENT_ID`
 - `CLIENT_SECRET`
+
 to access OMS.
 
 Those can be acquired by registering the application to the [Application Portal](https://application-portal.web.cern.ch/), but the client has to be authorized to access OMS. 
@@ -37,8 +39,10 @@ If you need to re-create a registration, follow [this](https://gitlab.cern.ch/cm
 
 Fetches run information from Run Registry (class and whether the run is significant or not).
 Requires the following env variables:
+
 - `CLIENT_ID`
 - `CLIENT_SECRET`
+
 to access Run Registry. Reuses the client id and secret used for accessing OMS.
 
 
