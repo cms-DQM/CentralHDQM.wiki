@@ -2,10 +2,19 @@
 
 An OpenStack virtual machine (`vocms0231.cern.ch`) is used to deploy HQDM. Both the [Production](#production) and [Test](#test) instances are deployed in the same machine. 
 
+An nginx instance takes care of load balancing and exposing the production and test apps to ports `80` and `81`, correspondingly. 
+
 The complete architecture of the deployment can be seen in [Architecture Overview](../Architecture-Overview).
 
+## Prerequisites
+
+Setup nginx:
+1. Copy `backend/nginx/nginx.conf` to `/etc/nginx/`.
+2. Copy all files under `backend/nginx/conf.d/` to /etc/nginx/conf.d/`.
+
 ## Production
-TODO
+
+1. Update the app using `update.
 
 ### PaaS proxy
 
@@ -13,7 +22,7 @@ TODO
 
 ### `vocms0231`
 
-Serves the application on port 80.
+Serves the application on port 80 via nginx.
 
 ## Test
 
