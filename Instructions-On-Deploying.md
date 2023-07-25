@@ -16,15 +16,18 @@ The complete architecture of the deployment can be seen in [Architecture Overvie
 
 Setup nginx inside `vocms0231`:
 1. Copy `backend/nginx/nginx.conf` to `/etc/nginx/`.
-2. Copy all files under `backend/nginx/conf.d/` to `/etc/nginx/conf.d/`.
+1. Copy all files under `backend/nginx/conf.d/` to `/etc/nginx/conf.d/`.
 
 ## Production
 
-0. `sudo su cmsdqm && cd /data`
+1. `sudo su cmsdqm`
+1. `cd /data`
+1. Download the `update.sh` script and the `.env_sample` files from the repository.
+1. `cp .env_sample .env`. Edit the `.env` file to contain the secrets needed.
 1. Update the app using `update.sh`.
-2. Copy the `.service` files in `/etc/systemd/system/`
-3. `sudo systemctl daemon-reload`
-4. `sudo systemctl restart hdqm2.service`
+1. Copy the `.service` files in `/etc/systemd/system/`
+1. `sudo systemctl daemon-reload`
+1. `sudo systemctl restart hdqm2.service`
 
 ### PaaS proxy
 
