@@ -21,7 +21,7 @@ Setup nginx inside `vocms0231`:
 ## Production
 
 1. `sudo su cmsdqm`
-1. `cd /data`
+1. `cd /data/hdqm2`
 1. Download the `update.sh` script and the `.env_sample` files from the repository.
 1. `cp .env_sample .env`. Edit the `.env` file to contain the secrets needed.
 1. Update the app using `update.sh`.
