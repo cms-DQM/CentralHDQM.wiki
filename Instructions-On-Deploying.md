@@ -9,7 +9,8 @@ For both Production and Test instances,
 > - `hdqm-test`: "Old" service for test instance. Deprecated in favor of `hdqm2test.service`.
 > - `httpd`: Apacke service, probably deprectated in favor of nginx.
 > - `hdqm`: "Old" service for production instance. Deprecated in favor of `hdqm2.service`.
-> - `hdqm-warmup`: Pointing to `/data/hdqm/current/etc/warmup.sh`, probably deprecated `warmup.sh` script.
+> - `hdqm-warmup`: Pointing to `/data/hdqm/current/etc/warmup.sh`, probably a deprecated `warmup.sh` script (I could not find it).
+> - `hdqm-warmup.timer`: Cron job, running `hdqm-warmup` on a schedule.
 
 
 # Deploying the application
