@@ -1,5 +1,17 @@
 # Overview
 
+For both Production and Test instances, 
+
+
+> **Note**
+> Services that were found failing and have been disabled in `vocms0231` include:
+> - `postgres-11`: Probably deprecated, since DBoD is used.
+> - `hdqm-test`: "Old" service for test instance. Deprecated in favor of `hdqm2test.service`.
+> - `httpd`: Apacke service, probably deprectated in favor of nginx.
+> - `hdqm`: "Old" service for production instance. Deprecated in favor of `hdqm2.service`.
+> - `hdqm-warmup`: ???
+
+
 # Deploying the application
 
 An OpenStack virtual machine (`vocms0231.cern.ch`) is used to deploy HQDM. Both the [Production](#production) and [Test](#test) instances are deployed in the same machine. 
@@ -7,7 +19,7 @@ An OpenStack virtual machine (`vocms0231.cern.ch`) is used to deploy HQDM. Both 
 An nginx instance takes care of load balancing and exposing the production and test apps to ports `80` and `81`, correspondingly. Two routes are configured:
 
 1. `/`: Serves the static site files in the `frontend` directory.
-2. `/api`: Forwards requests to the `gunicorn` server which serves the `Flask` app (`api.py`).
+2. `/api`: Forwards requests to the `gunicorn` server, which serves the `Flask` app (`api.py`).
 
 
 The complete architecture of the deployment can be seen in [Architecture Overview](./Architecture-Overview).
