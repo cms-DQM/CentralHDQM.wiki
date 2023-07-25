@@ -1,6 +1,8 @@
 # Frontend
 
-The frontend is composed of a minimal Python `http.server` (in `frontend/server.py`) which serves, statically, `index.html` which, in turn, includes all the JavaScript files which take care of all the dynamic functionality.
+The frontend is composed of a minimal static site (`index.html`) which includes all the JavaScript files which take care of all the dynamic functionality.
+
+Currently, it's served via `nginx` on production. During development, it can be served with `frontend/server.py`
 
 # Backend 
 
