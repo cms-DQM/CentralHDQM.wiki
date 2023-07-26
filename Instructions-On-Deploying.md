@@ -31,6 +31,22 @@ Setup nginx inside `vocms0231`:
 1. Copy `backend/nginx/nginx.conf` to `/etc/nginx/`.
 1. Copy all files under `backend/nginx/conf.d/` to `/etc/nginx/conf.d/`.
 
+
+> **Note**
+> If nginx complains that it can't bind to port, make sure to request the ports to be opened in puppet:  
+https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72
+> And open them using SELinux: `sudo semanage port -m -t http_port_t -p tcp 8081`  
+> Also important:  
+> ```bash
+> sudo firewall-cmd --zone=public --add-port=81/tcp --permanent 
+> sudo firewall-cmd --reload
+> ```
+
+> **Note**
+> Make sure to make root directory accessible in SELinux:  
+> `sudo chcon -Rt httpd_sys_content_t /data/hdqmTest/CentralHDQM/frontend/`  
+> `sudo chcon -Rt httpd_sys_content_t /data/hdqm2/`
+
 ### System packages
 
 - `python3-devel`
