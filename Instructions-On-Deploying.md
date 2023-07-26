@@ -1,7 +1,5 @@
 # Overview
 
-For both Production and Test instances, 
-
 
 > **Note**
 > Services that were found failing and have been disabled in `vocms0231` include:
@@ -32,6 +30,13 @@ The complete architecture of the deployment can be seen in [Architecture Overvie
 Setup nginx inside `vocms0231`:
 1. Copy `backend/nginx/nginx.conf` to `/etc/nginx/`.
 1. Copy all files under `backend/nginx/conf.d/` to `/etc/nginx/conf.d/`.
+
+### System packages
+
+- `python3-devel`
+- `libpqxx-devel`
+- `posgresql`, so that the `pg_config` binary is available, necessary for the `psycopg2-binary` python package.
+- `gcc-c++`, necessary for building greenlet.
 
 ## Production
 
