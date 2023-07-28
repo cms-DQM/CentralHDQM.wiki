@@ -94,13 +94,18 @@ exit  # Go back to your sudo-capable account
 ```
 3. 
 ```bash
+# Copy the service configuration
 sudo cp deployment/service/hdqm-test.service /etc/systemd/system/
 sudo cp deployment/service/hdqm-extract-test.service /etc/systemd/system/
+
+# Reload the systemctl daemon and start the services
 sudo systemctl daemon-reload
 sudo systemctl start hdqm-test.service 
 sudo systemctl enable hdqm-test.service
 sudo systemctl start hdqm-extract-test.service 
 sudo systemctl enable hdqm-extract-test.service
+
+# Copy the nginx configs, give SELinux permissions and restart nginx
 sudo cp deployment/nginx/conf.d/nginx.conf /etc/nginx/
 sudo cp deployment/nginx/conf.d/hdqm-test.conf /etc/nginx/conf.d/
 sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/
