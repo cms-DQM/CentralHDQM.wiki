@@ -27,10 +27,11 @@ The complete architecture of the deployment can be seen in [Architecture Overvie
 
 ### nginx
 
-Setup nginx inside `vocms0231`:
-1. Copy `backend/nginx/nginx.conf` to `/etc/nginx/`.
-1. Copy all files under `backend/nginx/conf.d/` to `/etc/nginx/conf.d/`.
-
+```bash
+sudo yum install nginx
+sudo systemctl enable nginx
+sudo systemctl start nginx
+```
 
 > **Note**
 > If nginx complains that it can't bind to port, make sure to request the ports to be opened in puppet:  
