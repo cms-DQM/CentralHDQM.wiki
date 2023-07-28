@@ -106,7 +106,7 @@ sudo systemctl enable hdqm-test.service
 sudo systemctl start hdqm-test.service 
 
 sudo systemctl enable hdqm-extract-test.service
-sudo systemctl start hdqm-extract-test.service 
+# Do not start it, it will be done by the timer
 
 sudo systemctl enable hdqm-extract-test.timer
 sudo systemctl start hdqm-extract-test.timer 
