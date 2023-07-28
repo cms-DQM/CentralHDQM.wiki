@@ -100,6 +100,7 @@ sudo systemctl start hdqm-test.service
 sudo cp deployment/nginx/conf.d/nginx.conf /etc/nginx/
 sudo cp deployment/nginx/conf.d/hdqm-test.conf /etc/nginx/conf.d/
 sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/
+sudo systemctl restart nginx
 ```
 
 
