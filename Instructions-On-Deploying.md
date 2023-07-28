@@ -18,6 +18,8 @@ An nginx instance takes care of load balancing and exposing the production and t
 1. `/`: Serves the static site files in the `frontend` directory.
 2. `/api`: Forwards requests to the `gunicorn` server, which serves the `Flask` app (`api.py`).
 
+The `dqm_extractor.py` script is run as a service (`hdqm-extractor.service`).
+The API server is also run as a service (`hdqm.service`).
 
 The complete architecture of the deployment can be seen in [Architecture Overview](./Architecture-Overview).
 
