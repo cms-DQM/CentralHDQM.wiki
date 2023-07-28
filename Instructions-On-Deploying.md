@@ -94,6 +94,7 @@ python -m pip install -r requirements.txt
 1. `sudo cp deployment/service/hdqm-test.service /etc/systemd/system/`
 1. `sudo systemctl daemon-reload`
 1. `sudo systemctl start hdqm-test.service`
+1. `sudo cp deployment/nginx/conf.d/nginx.conf /etc/nginx/`
 1. `sudo cp deployment/nginx/conf.d/hdqm-test.conf /etc/nginx/conf.d/`
 1. `sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/`
 
