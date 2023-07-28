@@ -72,10 +72,6 @@ https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72
 5. Edit `Routing Configuration` --> `Public Application Hostname` and enter the URL to serve the app to (e.g. `cms-hdqm.web.cern.ch`).
 6. Under `Authentication options` --> `Extra Arguments` enter: `--upstream=http://vocms0231:80`
 
-### `vocms0231`
-
-Serves the application on port 80 via nginx.
-
 ## Development (a.k.a "Test")
 
 1. Make sure [nginx](#nginx) is running.
