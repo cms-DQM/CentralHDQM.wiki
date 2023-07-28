@@ -8,7 +8,7 @@
 
 ## Technical Implementation
 - [Overview](./Technical-Overview)
-- [Deployment scripts](./Deployment-Scripts)
+- [Deployment scripts](./Deployment-and-Execution-Scripts)
 
 ## Developing
 - [On LXPLUS](./Developing-On-LXPLUS)
