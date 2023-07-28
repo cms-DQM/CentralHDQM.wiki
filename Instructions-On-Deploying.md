@@ -78,24 +78,24 @@ https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72
 ## Development (a.k.a "Test")
 
 1. Make sure [nginx](#nginx) is running.
-1. `sudo su cmsdqm`
-1. `cd /data/hdqm-test`
-1. `git clone https://github.com/cms-DQM/CentralHDQM.git && cd CentralHDQM && git checkout dev`
-1. `cp .env_sample backend/.env`. Edit the `.env` file to contain the secrets needed.
-1. `kinit`
-1.
+2. `sudo su cmsdqm`
+3. `cd /data/hdqm-test`
+4. `git clone https://github.com/cms-DQM/CentralHDQM.git && cd CentralHDQM && git checkout dev`
+5. `cp .env_sample backend/.env`. Edit the `.env` file to contain the secrets needed.
+6. `kinit`
+7.
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 python -m pip install -U pip
 python -m pip install -r requirements.txt
 ```
-1. `exit`
-1. `sudo cp deployment/service/hdqm-test.service /etc/systemd/system/`
-1. `sudo systemctl daemon-reload`
-1. `sudo systemctl start hdqm-test.service`
-1. `sudo cp deployment/nginx/conf.d/nginx.conf /etc/nginx/`
-1. `sudo cp deployment/nginx/conf.d/hdqm-test.conf /etc/nginx/conf.d/`
-1. `sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/`
+8. `exit`
+9. `sudo cp deployment/service/hdqm-test.service /etc/systemd/system/`
+10. `sudo systemctl daemon-reload`
+11. `sudo systemctl start hdqm-test.service`
+12. `sudo cp deployment/nginx/conf.d/nginx.conf /etc/nginx/`
+13. `sudo cp deployment/nginx/conf.d/hdqm-test.conf /etc/nginx/conf.d/`
+14. `sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/`
 
 
