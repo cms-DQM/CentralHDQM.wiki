@@ -89,13 +89,16 @@ python3 -m venv venv
 source venv/bin/activate
 python -m pip install -U pip
 python -m pip install -r requirements.txt
+exit
 ```
-8. `exit`
-9. `sudo cp deployment/service/hdqm-test.service /etc/systemd/system/`
-10. `sudo systemctl daemon-reload`
-11. `sudo systemctl start hdqm-test.service`
-12. `sudo cp deployment/nginx/conf.d/nginx.conf /etc/nginx/`
-13. `sudo cp deployment/nginx/conf.d/hdqm-test.conf /etc/nginx/conf.d/`
-14. `sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/`
+8. 
+```bash
+sudo cp deployment/service/hdqm-test.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl start hdqm-test.service
+sudo cp deployment/nginx/conf.d/nginx.conf /etc/nginx/
+sudo cp deployment/nginx/conf.d/hdqm-test.conf /etc/nginx/conf.d/
+sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/
+```
 
 
