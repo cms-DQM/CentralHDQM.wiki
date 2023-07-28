@@ -4,7 +4,7 @@
 > **Note**
 > Services that were found failing and have been disabled in `vocms0231` include:
 > - `postgres-11`: Probably deprecated, since DBoD is used.
-> - `httpd`: Apacke service, probably deprectated in favor of nginx.
+> - `httpd`: Apache service, probably deprectated in favor of nginx.
 > - `hdqm-warmup`: Pointing to `/data/hdqm/current/etc/warmup.sh`, probably a deprecated `warmup.sh` script (I could not find it).
 > - `hdqm-warmup.timer`: Cron job, running `hdqm-warmup` on a schedule.
 
@@ -42,8 +42,8 @@ https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72
 
 > **Note**
 > Make sure to make root directory accessible in SELinux:  
-> `sudo chcon -Rt httpd_sys_content_t /data/hdqmTest/CentralHDQM/frontend/`  
-> `sudo chcon -Rt httpd_sys_content_t /data/hdqm2/`
+> `sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/`  
+> `sudo chcon -Rt httpd_sys_content_t /data/hdqm/`
 
 ### System packages
 
@@ -78,7 +78,7 @@ Serves the application on port 80 via nginx.
 
 ## Development (a.k.a "Test")
 
-0. Make sure [nginx](#nginx) is running and configured using the appropriate config ([`hdqm-test.conf`](https://github.com/cms-DQM/CentralHDQM/blob/6d33373372aecf2db5ed008e957c231eeec40463/backend/nginx/conf.d/hdqm-test.conf) should be in `/etc/nginx/conf.d`)
+1. Make sure [nginx](#nginx) is running.
 1. `sudo su cmsdqm`
 1. `cd /data/hdqm-test`
 1. `git clone https://github.com/cms-DQM/CentralHDQM.git && cd CentralHDQM && git checkout dev`
@@ -92,8 +92,10 @@ python -m pip install -U pip
 python -m pip install -r requirements.txt
 ```
 1. `exit`
-1. `sudo cp 
+1. `sudo cp deployment/service/hdqm-test.service /etc/systemd/system/`
 1. `sudo systemctl daemon-reload`
-1. `sudo systemctl restart hdqm2.service`
+1. `sudo systemctl start hdqm-test.service`
+1. `sudo cp deployment/nginx/conf.d/hdqm-test.conf /etc/nginx/conf.d/`
+1. `sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/`
 
 
