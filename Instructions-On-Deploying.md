@@ -78,18 +78,19 @@ https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72
 ## Development (a.k.a "Test")
 
 1. Make sure [nginx](#nginx) is running.
-2. `sudo su cmsdqm`
-3. `cd /data/hdqm-test`
-4. `git clone https://github.com/cms-DQM/CentralHDQM.git && cd CentralHDQM && git checkout dev`
-5. `cp .env_sample backend/.env`. Edit the `.env` file to contain the secrets needed.
-6. `kinit`
-7.
+2.
 ```bash
+sudo su cmsdqm
+cd /data/hdqm-test
+git clone https://github.com/cms-DQM/CentralHDQM.git && cd CentralHDQM && git checkout dev
+cp .env_sample backend/.env
+# Edit the `.env` file to contain the secrets needed.
+kinit
 python3 -m venv venv
 source venv/bin/activate
 python -m pip install -U pip
 python -m pip install -r requirements.txt
-exit
+exit  # Go back to your sudo-capable account
 ```
 8. 
 ```bash
