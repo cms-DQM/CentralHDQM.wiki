@@ -92,7 +92,7 @@ python -m pip install -U pip
 python -m pip install -r requirements.txt
 exit  # Go back to your sudo-capable account
 ```
-8. 
+3. 
 ```bash
 sudo cp deployment/service/hdqm-test.service /etc/systemd/system/
 sudo systemctl daemon-reload
