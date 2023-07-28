@@ -4,9 +4,7 @@
 > **Note**
 > Services that were found failing and have been disabled in `vocms0231` include:
 > - `postgres-11`: Probably deprecated, since DBoD is used.
-> - `hdqm-test`: "Old" service for test instance. Deprecated in favor of `hdqm2test.service`.
 > - `httpd`: Apacke service, probably deprectated in favor of nginx.
-> - `hdqm`: "Old" service for production instance. Deprecated in favor of `hdqm2.service`.
 > - `hdqm-warmup`: Pointing to `/data/hdqm/current/etc/warmup.sh`, probably a deprecated `warmup.sh` script (I could not find it).
 > - `hdqm-warmup.timer`: Cron job, running `hdqm-warmup` on a schedule.
 
@@ -57,13 +55,13 @@ https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72
 ## Production
 
 1. `sudo su cmsdqm`
-1. `cd /data/hdqm2`
+1. `cd /data/hdqm`
 1. Download the `update.sh` script and the `.env_sample` files from the repository.
 1. `cp .env_sample .env`. Edit the `.env` file to contain the secrets needed.
 1. Update the app using `update.sh`.
 1. Copy the `.service` files in `/etc/systemd/system/`
 1. `sudo systemctl daemon-reload`
-1. `sudo systemctl restart hdqm2.service`
+1. `sudo systemctl restart hdqm.service`
 
 ### PaaS proxy
 
@@ -78,8 +76,24 @@ https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72
 
 Serves the application on port 80 via nginx.
 
-## Test
+## Development (a.k.a "Test")
 
-Serves the application on port 81.
+0. Make sure [nginx](#nginx) is running and configured using the appropriate config ([`hdqm-test.conf`](https://github.com/cms-DQM/CentralHDQM/blob/6d33373372aecf2db5ed008e957c231eeec40463/backend/nginx/conf.d/hdqm-test.conf) should be in `/etc/nginx/conf.d`)
+1. `sudo su cmsdqm`
+1. `cd /data/hdqm-test`
+1. `git clone https://github.com/cms-DQM/CentralHDQM.git && cd CentralHDQM && git checkout dev`
+1. `cp .env_sample backend/.env`. Edit the `.env` file to contain the secrets needed.
+1. `kinit`
+1.
+```bash
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install -U pip
+python -m pip install -r requirements.txt
+```
+1. `exit`
+1. `sudo cp 
+1. `sudo systemctl daemon-reload`
+1. `sudo systemctl restart hdqm2.service`
 
-TODO 
+
