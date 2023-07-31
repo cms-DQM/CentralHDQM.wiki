@@ -51,13 +51,15 @@ to access Run Registry. Reuses the client id and secret used for accessing OMS.
 
 ## Services
 
+Service configuration files are located here: `/etc/systemd/system/`
+
 ### `hdqm.service`
 
 Takes care of starting the API server. It's running the `run.sh` script with the `api` argument.
 
 ### `hdqm-extract.service`
 
-Runs the `dqm_extractor.py` script. It is triggered by [`hdqm-extract.timer`](#hdqm-extract-timer).
+Runs the `dqm_extractor.py` script. It is triggered by [`hdqm-extract.timer`](#hdqm-extracttimer).
 
 Follow the service logs:
 
