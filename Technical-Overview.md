@@ -73,10 +73,10 @@ flowchart TD
 
     subgraph HDQM
         subgraph Frontend
-            feserver["HTML/JS\nserved via http.server"]
+            feserver["HTML/JS\nserved by nginx"]
         end
         subgraph Backend
-            apiserver["API (Flask)\n\n/api/..."]
+            apiserver["API (gunicorn+Flask)\n\n/api/..."]
         end
 
         subgraph dqmextractor["dqm_extractor.py"]
