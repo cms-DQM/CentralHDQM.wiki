@@ -48,6 +48,34 @@ https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72
 > `sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/`  
 > `sudo chcon -Rt httpd_sys_content_t /data/hdqm/`
 
+### A kerberos keytab file
+
+> **Note**
+> Extraction is performed on behalf of the `cmsdqm` user because we need a user that would be in CERN.CH domain to access EOS file system**
+
+User credentials are stored in a keytab file. This file needs to be updated when the password changes. Below are the instructions on how to do that:
+
+``` bash
+sudo su cmsdqm
+ktutil
+# Keep in mind the capital letters - they are important!
+# add_entry -password -p cmsdqm@CERN.CH -k 1 -e aes256-cts-hmac-sha1-96  # This does not work anymore?
+add_entry -password -p cmsdqm@CERN.CH -k 1 -e arcfour-hmac
+write_kt /data/hdqm/.keytab
+exit
+# Get the kerberos token. This will grant access to EOS
+kinit -kt /data/hdqm/.keytab cmsdqm
+# Make EOS aware of the new kerberos token
+/usr/bin/eosfusebind -g
+```
+
+``` bash
+# Verify
+klist -kte /data/hdqm/.keytab
+```
+
+More info about kerberos: https://twiki.cern.ch/twiki/bin/view/Main/Kerberos
+
 ### System packages
 
 - `python3-devel`
@@ -57,7 +85,7 @@ https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72
 
 ## Production
 
-1. Make sure [nginx](#nginx) is running.
+1. Make sure [nginx](#nginx) is running and you have a [keytab](#a-kerberos-keytab-file) created.
 2. Download the [`update.sh`](https://github.com/cms-DQM/CentralHDQM/blob/master/update.sh) script in `/data/hdqm`
 3. Create an `.env` file based on [`.env_sample`](https://github.com/cms-DQM/CentralHDQM/blob/master/.env_sample) in `/data/hdqm`, changing the secrets as needed.
 4.
@@ -106,7 +134,7 @@ sudo systemctl restart nginx
 
 ## Development (a.k.a "Test")
 
-1. Make sure [nginx](#nginx) is running.
+1. Make sure [nginx](#nginx) is running and you have a [keytab](#a-kerberos-keytab-file) created.
 2.
 ```bash
 sudo su cmsdqm
