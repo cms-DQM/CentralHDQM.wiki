@@ -1,4 +1,4 @@
-# Deployment FAQ and Quick reference
+# FAQ and Quick reference
 
 
 
