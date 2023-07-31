@@ -35,3 +35,5 @@ https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72.
     - Make sure to make root directory accessible in SELinux:  
         `chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/`  
         `sudo chcon -Rt httpd_sys_content_t /data/hdqm/`
+- Which configs are you using for nginx?
+    - A main config (`/etc/nginx/nginx.conf`) and one for each instance (Prod: `/etc/nginx/conf.d/hdqm.conf`, Test: `/etc/nginx/conf.d/hdqm-test.conf`)
