@@ -7,7 +7,7 @@
 
 ## Technical Implementation
 - [Overview](./Technical-Overview)
-- [Architecture](./Project-Architecture)
+- [Project Architecture](./Project-Architecture)
 - [Deployment and Execution scripts](./Deployment-and-Execution-Scripts)
 
 ## Developing
