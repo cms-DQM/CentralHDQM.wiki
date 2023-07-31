@@ -7,10 +7,12 @@ This is a `python3` project that fetches information from the following sources:
 
 It then creates plots to show the historic evolution of specific Monitoring Elements (TODO: verify). 
 
-Finally, it uses `Flask` to display the results.
+Finally, it uses `Flask` to serve an API.
+
+The results can be fetched from the static index page, which fetches data via the API.
 
 It's also using a database offered by the [DBoD](https://dbod.web.cern.ch/) service for permanent storage.
 
 User authentication is handled via an SSO proxy which is deployed on [OpenShift](https://paas.cern.ch).
 
-Access to CVMFS is required to setup CMSSW so that [`PyROOT`](https://root.cern/manual/python/) is available. (TODO: Is this really the reason why CVMFS is needed?)
+Access to CVMFS is required to setup CMSSW so that [`PyROOT`](https://root.cern/manual/python/) is available.
