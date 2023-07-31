@@ -92,4 +92,4 @@ flowchart TD
     rr-->rr_extractor
     oms-->oms_extractor
 ```
-A service-oriented one is found [here](./Architecture-Overview)
+A deployment-oriented one is found [here](./Architecture-Overview)
