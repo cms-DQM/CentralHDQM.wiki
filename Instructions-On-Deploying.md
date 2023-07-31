@@ -11,7 +11,7 @@
 
 # Deploying the application
 
-An OpenStack virtual machine (`vocms0231.cern.ch`) is used to deploy HQDM. Both the [Production](#production) and [Test](#test) instances are deployed in the same machine. 
+An OpenStack virtual machine (`vocms0231.cern.ch`) is used to deploy HQDM. Both the [Production](#production) and [Test](#development-aka-test) instances are deployed in the same machine. 
 
 An nginx instance takes care of load balancing and exposing the production and test apps to ports `80` and `81`, correspondingly. Two routes are configured:
 
