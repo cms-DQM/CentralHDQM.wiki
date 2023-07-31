@@ -1,6 +1,4 @@
-# FAQ and Quick reference
-
-
+# FAQ and Quick Reference
 
 ## `vocms0231`
 
