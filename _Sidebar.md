@@ -3,7 +3,7 @@
 ## Introduction and Overview
 - [Home](./)
 - [Relevant Background Information and Pre‐Requisites](./Relevant-Background-Information-and-Pre‐Requisites)
-
+- [FAQ](./FAQ)
 
 ## Technical Implementation
 - [Overview](./Technical-Overview)
@@ -15,4 +15,3 @@
 
 ## Deploying
 - [Instructions](./Instructions-On-Deploying)
-- [FAQ](./Deployment-FAQ)
