@@ -57,9 +57,25 @@ Takes care of starting the API server. It's running the `run.sh` script with the
 
 ### `hdqm-extract.service`
 
-Starts the `dqm_extractor.py` script. It is triggered by `hdqm-extract.timer`.
+Runs the `dqm_extractor.py` script. It is triggered by [`hdqm-extract.timer`](#hdqm-extract-timer).
+
+Follow the service logs:
+
+``` bash
+sudo journalctl -u hdqm-extract -f
+```
 
 ### `hdqm-extract.timer`
 
 Takes care of triggering the `hdqm-extract` service every night, in order to get updated data.
+
+In order to stop the timer run:  
+```bash
+sudo systemctl stop hdqm-extract.timer
+```
+To get info about a timer run one of these two commands:
+```bash
+sudo systemctl list-timers
+sudo systemctl status hdqm-extract.timer
+```
 
