@@ -57,14 +57,43 @@ https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/merge_requests/72
 
 ## Production
 
-1. `sudo su cmsdqm`
-1. `cd /data/hdqm`
-1. Download the `update.sh` script and the `.env_sample` files from the repository.
-1. `cp .env_sample .env`. Edit the `.env` file to contain the secrets needed.
-1. Update the app using `update.sh`.
-1. Copy the `.service` files in `/etc/systemd/system/`
-1. `sudo systemctl daemon-reload`
-1. `sudo systemctl restart hdqm.service`
+1. Make sure [nginx](#nginx) is running.
+2. Download the [`update.sh`](https://github.com/cms-DQM/CentralHDQM/blob/master/update.sh) script in `/data/hdqm`
+3. Create an `.env` file based on [`.env_sample`](https://github.com/cms-DQM/CentralHDQM/blob/master/.env_sample) in `/data/hdqm`, changing the secrets as needed.
+4.
+```bash
+sudo su cmsdqm
+kinit  # Just in case
+cd /data/hdqm
+bash update.sh
+exit  # Go back to your sudo-capable account
+```
+5. 
+```bash
+# Copy the service configuration
+sudo cp deployment/service/hdqm.service /etc/systemd/system/
+sudo cp deployment/service/hdqm-extract.service /etc/systemd/system/
+sudo cp deployment/service/hdqm-extract.timer /etc/systemd/system/
+
+# Reload the systemctl daemon and start the services
+sudo systemctl daemon-reload
+
+sudo systemctl enable hdqm.service
+sudo systemctl start hdqm.service 
+
+sudo systemctl enable hdqm-extract.service
+# Do not start it, it will be done by the timer
+
+sudo systemctl enable hdqm-extract.timer
+sudo systemctl start hdqm-extract.timer 
+
+
+# Copy the nginx configs, give SELinux permissions and restart nginx
+sudo cp deployment/nginx/conf.d/nginx.conf /etc/nginx/
+sudo cp deployment/nginx/conf.d/hdqm.conf /etc/nginx/conf.d/
+sudo chcon -Rt httpd_sys_content_t /data/hdqm
+sudo systemctl restart nginx
+```
 
 ### PaaS proxy
 
