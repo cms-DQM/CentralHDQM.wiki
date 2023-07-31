@@ -1,7 +1,7 @@
 This is a `python3` project that fetches information from the following sources:
 
 - A DQM EOS directory (`/eos/cms/store/group/comm_dqm/DQMGUI_data`) to get root files to extract data from.
-- ("old") [DQM GUI](https://cmsweb.cern.ch/dqm/online/) (TODO: What kind of data is fetched from there? Possibly never accessed)
+- ~~("old") [DQM GUI](https://cmsweb.cern.ch/dqm/online/) (TODO: What kind of data is fetched from there? Possibly never accessed)~~
 - [OMS API](https://cmsoms.cern.ch) (For Run information) 
 - [Run Registry API](https://cmsrunregistry.web.cern.ch) (For Run Information)
 
