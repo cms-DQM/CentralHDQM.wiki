@@ -3,7 +3,7 @@
 ## Introduction and Overview
 - [Home](./)
 - [Relevant Background Information and Pre‐Requisites](./Relevant-Background-Information-and-Pre‐Requisites)
-- [FAQ and Quick reference](./FAQ-and-Quick-reference)
+- [FAQ and Quick Reference](./FAQ-and-Quick-Reference)
 
 ## Technical Implementation
 - [Overview](./Technical-Overview)
