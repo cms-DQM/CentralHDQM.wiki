@@ -13,6 +13,7 @@ The backend consists of:
         - `oms_extractor.py`
         - `rr_extractory.py`
 
+The scripts are managed by services. More about them [here](../Instructions-On-Deploying)
 
 
 ## `dqm_extractor.py`
