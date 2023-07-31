@@ -1,7 +1,12 @@
 # Deployment FAQ and Quick reference
 
-## `vocms0231` permissions
 
+
+## `vocms0231`
+
+- Where is the code stored?
+    - Production: `/data/hdmq`
+    - Test: `/data/hdqm-test`
 - `sudo` is only available with your personal account, not the `cmsdqm` one. This means services can only be installed/restarted with your own user.
 - The `/data/hdqm` and `/data/hdqm-test` directories should be owned by the `cmsdqm` user.
 
