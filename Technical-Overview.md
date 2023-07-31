@@ -65,6 +65,7 @@ Takes care of triggering the `hdqm-extract` service every night, in order to get
 
 # Complete picture
 
+A more software-oriented graph of the architecture can be seen below. 
 
 ```mermaid
 flowchart TD
@@ -91,3 +92,4 @@ flowchart TD
     rr-->rr_extractor
     oms-->oms_extractor
 ```
+A service-oriented one is found [here](./Architecture-Overview)
