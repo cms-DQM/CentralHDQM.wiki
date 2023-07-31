@@ -132,6 +132,16 @@ sudo systemctl restart nginx
 5. Edit `Routing Configuration` --> `Public Application Hostname` and enter the URL to serve the app to (e.g. `cms-hdqm.web.cern.ch`).
 6. Under `Authentication options` --> `Extra Arguments` enter: `--upstream=http://vocms0231:80`
 
+### How to roll back to an old version
+
+In order to roll back to a previous version, set the `current` symlink to point to the required version folder (in the same directory) and restart the service:
+
+```bash
+cd /data/hdqm
+ln -s -f -n <FOLDER_OF_THE_REQUIRED_VERSION> current
+sudo systemctl restart hdqm.service
+```
+
 ## Development (a.k.a "Test")
 
 1. Make sure [nginx](#nginx) is running and you have a [keytab](#a-kerberos-keytab-file) created.
@@ -176,4 +186,13 @@ sudo chcon -Rt httpd_sys_content_t /data/hdqm-test/CentralHDQM/frontend/
 sudo systemctl restart nginx
 ```
 
+## How to rollback to an old version
+
+In order to rollback to the previous version set `current` symlink to point to the required version folder (in the same directory) and restart the service:
+
+```bash
+cd /data/hdqm
+ln -s -f -n <FOLDER_OF_THE_REQUIRED_VERSION> current
+sudo systemctl restart hdqm.service
+```
 
