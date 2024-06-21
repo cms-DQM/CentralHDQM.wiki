@@ -14,4 +14,4 @@
 - [On LXPLUS](./Developing-On-LXPLUS)
 
 ## Deploying
-- [Instructions for OLD deployment in a VM](./OLD-Instructions-On-Deploying-in-a-VM.md)
+- [Instructions for OLD deployment in a VM](./OLD-Instructions-On-Deploying-in-a-VM)
