@@ -15,3 +15,4 @@
 
 ## Deploying
 - [Instructions for OLD deployment in a VM](./OLD-Instructions-On-Deploying-in-a-VM)
+- [Instructions for PaaS](./Instructions-On-Deploying-in-PaaS)
